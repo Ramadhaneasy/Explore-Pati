@@ -1,140 +1,115 @@
-# Panduan Instalasi Explore Pati Laravel
+# 🛠️ Panduan Instalasi & Deployment - Explore Pati
 
-Project ini adalah versi full stack dari rancangan awal Explore Pati. Teknologi yang digunakan adalah Laravel, MySQL, Blade, CSS, dan JavaScript sederhana.
+Dokumen ini berisi panduan teknis langkah demi langkah (*step-by-step installation guide*) untuk menginstal, mengonfigurasi, dan menjalankan aplikasi **Explore Pati** pada lingkungan lokal (*Local Development*) menggunakan XAMPP, PHP 8.2+, Composer, dan MySQL.
 
-## 1. Kebutuhan Aplikasi
+---
 
-Install terlebih dahulu:
+## 📋 1. Persyaratan Sistem & Lingkungan (Prerequisites)
 
-1. XAMPP dengan PHP 8.2 atau lebih baru.
-2. Composer.
-3. Visual Studio Code.
-4. Browser modern.
+Sebelum melakukan instalasi, pastikan perangkat Anda telah terpasang perangkat lunak berikut:
 
-## 2. Menjalankan di Lokal dengan XAMPP
+* 🟢 **XAMPP** (dengan versi PHP 8.2.0 atau lebih baru).
+* 📦 **Composer** (versi 2.5+).
+* 🗄️ **MySQL / MariaDB Database Engine** (aktif melalui XAMPP Control Panel).
+* 💻 **Visual Studio Code** atau Code Editor pilihan Anda.
+* 🌐 **Browser Modern** (Google Chrome, Microsoft Edge, Firefox, Brave).
 
-1. Extract ZIP project ini.
-2. Pindahkan folder ke lokasi kerja, misalnya:
+---
 
-```bash
+## 🚀 2. Langkah-Langkah Instalasi Lokal
+
+### Langkah 1: Ekstrak atau Clone Repositori
+Ekstrak folder project atau letakkan folder kerja Anda pada direktori pengembangan, misalnya:
+```text
 C:\xampp\htdocs\explore-pati
 ```
+atau di folder kerja dokumen Anda.
 
-3. Buka XAMPP Control Panel.
-4. Jalankan **MySQL**. Jika ingin membuat database lewat phpMyAdmin, jalankan **Apache** juga. Jika database dibuat lewat command line, Apache tidak wajib karena aplikasi dijalankan memakai `php artisan serve`.
-5. Buka phpMyAdmin.
-6. Buat database baru dengan nama:
+### Langkah 2: Persiapan Database MySQL
+1. Buka **XAMPP Control Panel**.
+2. Start service **Apache** dan **MySQL**.
+3. Akses **phpMyAdmin** melalui peramban (`http://localhost/phpmyadmin`).
+4. Buat database baru dengan nama:
+   ```sql
+   explore_pati
+   ```
 
-```sql
-explore_pati
-```
-
-7. Buka folder project di VS Code.
-8. Buka terminal di folder project.
-9. Jalankan perintah berikut:
+### Langkah 3: Eksekusi Perintah Terminal (Setup Automated)
+Buka terminal (PowerShell / Command Prompt / Git Bash) pada folder root project, lalu jalankan perintah berikut secara berurutan:
 
 ```bash
+# 1. Install seluruh library & dependensi Laravel
 composer install
+
+# 2. Salin file konfigurasi environment
 copy .env.example .env
+
+# 3. Generate Encryption Key aplikasi
 php artisan key:generate
-php artisan migrate --seed
+
+# 4. Jalankan migrasi tabel database sekaligus seeder data awal
+php artisan migrate:fresh --seed
+
+# 5. Buat symbolic link untuk folder storage (Upload foto)
 php artisan storage:link
+
+# 6. Jalankan server lokal Laravel
 php artisan serve
 ```
 
-10. Buka browser:
+### Langkah 4: Akses Aplikasi di Browser
+Buka peramban dan akses alamat lokal berikut:
+👉 **`http://127.0.0.1:8000`**
 
-```text
-http://127.0.0.1:8000
-```
+---
 
-## 3. Akun Login Default
+## 🔑 3. Kredensial Pengujian (Demo Accounts)
 
-### Admin
+Sistem dilengkapi dengan *Data Seeder* otomatis untuk menguji seluruh fitur platform:
 
-```text
-URL      : http://127.0.0.1:8000/admin/login
-Email    : admin@explorepati.test
-Password : password
-```
+### 🛡️ Administrator Panel
+- **URL Admin Login**: `http://127.0.0.1:8000/admin/login`
+- **Email**: `admin@explorepati.test`
+- **Password**: `password`
 
-### User
+### 👤 User Pengunjung (Member)
+- **URL User Login**: `http://127.0.0.1:8000/login`
+- **Email**: `user@explorepati.test`
+- **Password**: `password`
 
-```text
-URL      : http://127.0.0.1:8000/login
-Email    : user@explorepati.test
-Password : password
-```
+---
 
-## 4. Catatan Penting
+## 💡 4. Troubleshooting & Solusi Kendala Populer
 
-- Folder `vendor` tidak disertakan. Jalankan `composer install` agar Laravel terpasang.
-- Jika gambar upload tidak muncul, jalankan ulang:
+> [!TIP]
+> Berikut adalah solusi untuk beberapa masalah umum saat menjalankan aplikasi di lingkungan lokal Windows:
 
-```bash
-php artisan storage:link
-```
+### 🔴 Problem A: `Failed to listen on 127.0.0.1:8000 (reason: ?)`
+* **Penyebab**: Windows Socket saringan variabel lingkungan sistem.
+* **Solusi**: Pastikan file `server.php` tersedia di root direktori project, dan `AppServiceProvider.php` telah mengonfigurasi `ServeCommand::$passthroughVariables` untuk sistem Windows.
 
-- Jika ingin reset database:
+### 🖼️ Problem B: Gambar Destinasi / Galeri Tidak Muncul (Broken Image)
+* **Penyebab**: Shortcut `storage` belum terhubung ke `storage/app/public`.
+* **Solusi**: Jalankan perintah perbaikan berikut di terminal:
+  ```bash
+  php artisan storage:link
+  ```
 
-```bash
-php artisan migrate:fresh --seed
-```
+### 🔄 Problem C: Reset Database ke Data Awal
+* **Solusi**: Jalankan peremajaan database lengkap dengan:
+  ```bash
+  php artisan migrate:fresh --seed
+  ```
 
-- Untuk membalas pesan kontak melalui email asli, ubah konfigurasi MAIL di file `.env`. Secara default email memakai `MAIL_MAILER=log`, jadi isi email tersimpan di file log Laravel.
+### 📧 Problem D: Pengiriman Email Balasan Pesan Kontak
+* Secara bawaan, email menggunakan pengirim simulasi (`MAIL_MAILER=log`). Log balasan email dapat Anda periksa di file:
+  `storage/logs/laravel.log`.
 
-## 5. Fitur yang Tersedia
+---
 
-### Pengunjung
+## 🎓 5. Panduan Presentasi UAS / Final Showcase
 
-- Beranda.
-- Direktori destinasi.
-- Filter kategori.
-- Pencarian destinasi.
-- Detail wisata.
-- Galeri.
-- Kuliner khas Pati.
-- Rekomendasi rute wisata.
-- Tentang.
-- Kontak.
-- Share ke WhatsApp.
-
-### User Terdaftar
-
-- Register dan login.
-- Dashboard user.
-- Edit profil.
-- Simpan destinasi favorit.
-- Kirim review dan rating.
-- Riwayat aktivitas.
-- Logout.
-- Lupa password.
-
-### Admin
-
-- Login admin khusus.
-- Dashboard statistik.
-- CRUD kategori.
-- CRUD destinasi.
-- Upload foto utama destinasi.
-- CRUD galeri.
-- Kelola user non-privasi.
-- Moderasi review.
-- Kelola pesan kontak.
-- Balas pesan kontak ke email.
-- Export data ke format Excel sederhana `.xls`.
-
-## 6. Struktur Database Utama
-
-- `users`
-- `categories`
-- `destinations`
-- `galleries`
-- `reviews`
-- `favorites`
-- `contact_messages`
-- `activities`
-
-## 7. Saran Presentasi UAS
-
-Jelaskan bahwa project ini memakai pola MVC Laravel. Model mengelola data, View menampilkan halaman, dan Controller mengatur proses bisnis. Admin bertugas mengelola data wisata. User dapat menyimpan favorit dan memberi review. Review tidak langsung tampil karena harus dimoderasi admin.
+Saat mempresentasikan aplikasi ini di hadapan penguji / dosen:
+1. **Arsitektur Model-View-Controller (MVC)**: Jelaskan bahwa `Model` mengelola struktur data Eloquent, `View` dibangun menggunakan Blade Templating dengan Tailwind/Vanilla CSS, dan `Controller` mengatur logika alur bisnis.
+2. **Sistem Moderasi Review**: Jelaskan bahwa setiap ulasan dari pengguna tidak langsung tampil secara bebas ke publik, melainkan harus melewati tahap moderasi (*Approve/Reject*) oleh Administrator demi menjaga kualitas konten.
+3. **Proteksi Keamanan**: Demokan proteksi halaman dashboard admin dan user di mana akses tanpa login akan otomatis di-redirect oleh middleware autentikasi (`auth` & `admin`).
