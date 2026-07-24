@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#0f172a" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="760" rx="42" fill="url(#bg)"/>
+  <circle cx="1010" cy="132" r="92" fill="#fff" opacity=".50"/>
+  <circle cx="185" cy="145" r="34" fill="#fff" opacity=".28"/>
+  <circle cx="255" cy="111" r="18" fill="#fff" opacity=".34"/>
+  <path d="M0 470 C260 332 430 290 620 330 C815 368 940 288 1200 385 L1200 760 L0 760 Z" fill="#334155" opacity=".72"/>
+  <path d="M278 760 C276 572 368 430 514 393 C672 354 820 474 842 760 Z" fill="#111827" opacity=".78"/>
+  <path d="M388 760 C390 606 452 512 540 500 C642 486 715 580 720 760 Z" fill="#0f172a" opacity=".92"/>
+  <path d="M0 642 C244 575 404 635 597 601 C826 560 985 588 1200 528 L1200 760 L0 760 Z" fill="#ecfeff" opacity=".26"/>
+  <rect x="86" y="592" width="620" height="88" rx="24" fill="#0f172a" opacity=".42"/>
+  <text x="126" y="647" fill="#fff" font-family="Poppins, Arial, sans-serif" font-size="38" font-weight="800">Goa Pancur</text>
+</svg>
